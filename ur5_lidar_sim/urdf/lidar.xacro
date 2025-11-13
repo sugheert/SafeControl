@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+    <xacro:macro name="ur5_lidar" params="
+        tf_prefix
+    ">
+
+        <joint name="${tf_prefix}laser_joint" type="fixed">
+            <parent link="${tf_prefix}wrist_3_link"/>
+            <child link="${tf_prefix}laser_frame"/>
+            <origin xyz="0.0 0.0 0.01" rpy="0 0 0"/>
+        </joint>
+
+        <link name="${tf_prefix}laser_frame">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.03" length="0.02"/>
+                </geometry>
+                <material name="red">
+                    <color rgba="1 0 0 1"/>
+                </material>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder radius="0.03" length="0.02"/>
+                </geometry>
+            </collision>
+            <xacro:cylinder_inertial mass="0.1" length="0.03" radius="0.02">
+                <origin xyz="0 0 0" rpy="0 0 0"/>
+            </xacro:cylinder_inertial>
+        </link>
+
+        <gazebo reference="${tf_prefix}laser_frame">
+            <material>Gazebo/Red</material>
+
+            <sensor name="laser" type="ray">
+                <pose> 0 0 0 0 0 0 </pose>
+                <visualize>true</visualize>
+                <update_rate>10</update_rate>
+                <ray>
+                    <scan>
+                        <horizontal>
+                            <samples>60</samples>
+                            <min_angle>-3.14</min_angle>
+                            <max_angle>3.14</max_angle>
+                        </horizontal>
+                        <vertical>
+                            <samples>60</samples>
+                            <min_angle>-3.14</min_angle>
+                            <max_angle>3.14</max_angle>
+                        </vertical>
+                    </scan>
+                    <range>
+                        <min>0.3</min>
+                        <max>2.5</max>
+                    </range>
+                </ray>
+                <plugin name="laser_controller" filename="libgazebo_ros_ray_sensor.so">
+                    <ros>
+                        <argument>~/out:=lidar/points</argument>
+                    </ros>
+                    <output_type>sensor_msgs/PointCloud2</output_type>
+                    <frame_name>laser_frame</frame_name>
+                </plugin>
+            </sensor>
+        </gazebo>
+    </xacro:macro>
+</robot>

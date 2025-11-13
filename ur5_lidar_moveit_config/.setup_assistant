@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: ur5_lidar_sim
+    relative_path: urdf/ur5_lidar_robot_ellipsoid.urdf
+  srdf:
+    relative_path: config/ur.srdf
+  package_settings:
+    author_name: sugheert
+    author_email: sugheert@buffalo.edu
+    generated_timestamp: 1756254367

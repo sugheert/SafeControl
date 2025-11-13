@@ -1,0 +1,501 @@
+<?xml version="1.0"?>
+<robot name="ur" path="/home/earth/sughee_work/ur_sim_ws/ur5_lidar_sim/urdf/ur5_lidar_robot_ellipsoid.urdf">
+	<link name="world"></link>
+	<link name="ground_plane">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 0"></origin>
+			<geometry>
+				<box size="5 5 0"></box>
+			</geometry>
+			<material name="ground_white">
+				<color rgba="1 1 1 0.5"></color>
+			</material>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 0"></origin>
+			<geometry>
+				<box size="5 5 0"></box>
+			</geometry>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+	</link>
+	<link name="base_link"></link>
+	<link name="base_link_inertia">
+		<visual>
+			<origin rpy="0 0 3.141592653589793" xyz="0 0 0"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/base.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="0 0 3.141592653589793" xyz="0 0 0"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/base_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="-0.00020281768495827293 -0.009407397252486143 0.009833099311650249" rpy="-0.0003239723053120831 -0.028704454936491885 -179.99973887678632" axes="0.09051317234052841 0.1045115470580061 0.018558894797978006"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="4.0"></mass>
+			<origin rpy="0 0 0" xyz="0 0 0"></origin>
+			<inertia ixx="0.00443333156" ixy="0.0" ixz="0.0" iyy="0.00443333156" iyz="0.0" izz="0.0072"></inertia>
+		</inertial>
+	</link>
+	<link name="shoulder_link">
+		<visual>
+			<origin rpy="0 0 3.141592653589793" xyz="0 0 0"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/shoulder.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="0 0 3.141592653589793" xyz="0 0 0"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/shoulder_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="-8.694936034792493e-05 0.007720913196841626 -0.005115493098134603" rpy="-41.54149291631484 28.444789053600505 156.8459890327526" axes="0.08956870539500206 0.08395881215006609 0.0820600087801132"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="3.7"></mass>
+			<origin rpy="0 0 0" xyz="0.0 -0.00193 -0.02561"></origin>
+			<inertia ixx="0.014972358333333331" ixy="0" ixz="0" iyy="0.014972358333333331" iyz="0" izz="0.01040625"></inertia>
+		</inertial>
+	</link>
+	<link name="upper_arm_link">
+		<visual>
+			<origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.13585"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/upperarm.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.13585"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/upperarm_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="-0.000308183895756024 -0.0064476419476692075 0.21243282148530115" rpy="-0.12053051799289756 0.0008546566716246398 -179.99990138572792" axes="0.09649109124285092 0.1051353140462577 0.38474143824557133"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="8.393"></mass>
+			<origin rpy="0 1.570796326794897 0" xyz="-0.2125 0.0 0.11336"></origin>
+			<inertia ixx="0.13388583541666665" ixy="0" ixz="0" iyy="0.13388583541666665" iyz="0" izz="0.0151074"></inertia>
+		</inertial>
+	</link>
+	<link name="forearm_link">
+		<visual>
+			<origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.0165"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/forearm.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.0165"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/forearm_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="-0.0002117171610692219 0.01621690778163632 0.19434121471485227" rpy="-82.15830001748854 -6.970395667878936 75.77004847254395" axes="0.3436338285376648 0.07549033208608352 0.07732968999264925"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="2.33"></mass>
+			<origin rpy="0 1.570796326794897 0" xyz="-0.24225 0.0 0.0265"></origin>
+			<inertia ixx="0.031216803515624995" ixy="0" ixz="0" iyy="0.031216803515624995" iyz="0" izz="0.004095"></inertia>
+		</inertial>
+	</link>
+	<link name="wrist_1_link">
+		<visual>
+			<origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.093"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/wrist1.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.093"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/wrist1_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="7.837672259610953e-05 0.08919142634980871 -0.0008050672853119346" rpy="0.007792191239669172 0.5158854718273297 -0.01986817077973387" axes="0.05455260927686217 0.05755666450061331 0.06835454927297553"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="1.219"></mass>
+			<origin rpy="0 0 0" xyz="0.0 -0.01634 -0.0018"></origin>
+			<inertia ixx="0.002013889583333333" ixy="0" ixz="0" iyy="0.002013889583333333" iyz="0" izz="0.0021942"></inertia>
+		</inertial>
+	</link>
+	<link name="wrist_2_link">
+		<visual>
+			<origin rpy="0 0 0" xyz="0 0 -0.095"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/wrist2.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="0 0 0" xyz="0 0 -0.095"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/wrist2_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="-0.00010217665121108727 -0.0007582925358625732 0.09045029734422927" rpy="0.02593057533378583 -1.1073053932544419 -1.2241187938693046" axes="0.054027387136097504 0.05747469141558886 0.06883914271463452"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="1.219"></mass>
+			<origin rpy="0 0 0" xyz="0.0 0.01634 -0.0018"></origin>
+			<inertia ixx="0.0018310395833333333" ixy="0" ixz="0" iyy="0.0018310395833333333" iyz="0" izz="0.0021942"></inertia>
+		</inertial>
+	</link>
+	<link name="wrist_3_link">
+		<visual>
+			<origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.0818"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/visual/wrist3.dae"></mesh>
+			</geometry>
+		</visual>
+		<collision>
+			<origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.0818"></origin>
+			<geometry>
+				<mesh filename="file:///home/earth/sughee_work/ur_sim_ws/install/ur_description/share/ur_description/meshes/ur5/collision/wrist3_ellipsoid.stl" scale="1.0 1.0 1.0"></mesh>
+			</geometry>
+			<ellipsoid xyz="3.829845682672839e-05 0.06189406681568715 -1.5882642334383574e-05" rpy="22.874808362218666 -22.892209045236314 -179.77208243270573" axes="0.029331782608899584 0.04334202172233108 0.043385109138567225"></ellipsoid>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="0.1879"></mass>
+			<origin rpy="0 0 0" xyz="0.0 0.0 -0.001159"></origin>
+			<inertia ixx="8.062475833333332e-05" ixy="0" ixz="0" iyy="8.062475833333332e-05" iyz="0" izz="0.0001321171875"></inertia>
+		</inertial>
+	</link>
+	<link name="laser_frame">
+		<visual>
+			<geometry>
+				<cylinder length="0.02" radius="0.03"></cylinder>
+			</geometry>
+			<material name="red">
+				<color rgba="1 0 0 1"></color>
+			</material>
+		</visual>
+		<collision>
+			<geometry>
+				<cylinder length="0.02" radius="0.03"></cylinder>
+			</geometry>
+			<surface>
+				<contact>
+					<collide_without_contact>true</collide_without_contact>
+				</contact>
+			</surface>
+		</collision>
+		<inertial>
+			<mass value="0.1"></mass>
+			<origin rpy="0 0 0" xyz="0 0 0"></origin>
+			<inertia ixx="1.7499993e-05" ixy="0.0" ixz="0.0" iyy="1.7499993e-05" iyz="0.0" izz="2e-05"></inertia>
+		</inertial>
+	</link>
+	<link name="ft_frame"></link>
+	<link name="base"></link>
+	<link name="flange"></link>
+	<link name="tool0"></link>
+	<joint name="ground_plane_joint" type="fixed">
+		<origin rpy="0 0 0" xyz="0 0 -0.01"></origin>
+		<parent link="world"></parent>
+		<child link="ground_plane"></child>
+	</joint>
+	<joint name="laser_joint" type="fixed">
+		<parent link="wrist_3_link"></parent>
+		<child link="laser_frame"></child>
+		<origin rpy="0 0 0" xyz="0.0 0.0 0.01"></origin>
+	</joint>
+	<joint name="base_joint" type="fixed">
+		<origin rpy="0 0 0" xyz="0 0 0.2"></origin>
+		<parent link="world"></parent>
+		<child link="base_link"></child>
+	</joint>
+	<joint name="base_link-base_link_inertia" type="fixed">
+		<parent link="base_link"></parent>
+		<child link="base_link_inertia"></child>
+		<origin rpy="0 0 3.141592653589793" xyz="0 0 0"></origin>
+	</joint>
+	<joint name="shoulder_pan_joint" type="revolute">
+		<parent link="base_link_inertia"></parent>
+		<child link="shoulder_link"></child>
+		<origin rpy="0 0 0" xyz="0 0 0.089159"></origin>
+		<axis xyz="0 0 1"></axis>
+		<limit effort="100000.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793"></limit>
+		<!--limit effort="100000.0" velocity="1.0"></limit-->
+		<safety_controller k_position="20" k_velocity="0.0" soft_lower_limit="-6.133185307179586" soft_upper_limit="6.133185307179586"></safety_controller>
+		<dynamics damping="10000" friction="100"></dynamics>
+	</joint>
+	<joint name="shoulder_lift_joint" type="revolute">
+		<parent link="shoulder_link"></parent>
+		<child link="upper_arm_link"></child>
+		<origin rpy="1.570796327 0 0" xyz="0 0 0"></origin>
+		<axis xyz="0 0 1"></axis>
+		<limit effort="100000.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793"></limit>
+		<!--limit effort="100000.0" velocity="1.0"></limit-->
+		<safety_controller k_position="20" k_velocity="0.0" soft_lower_limit="-6.133185307179586" soft_upper_limit="6.133185307179586"></safety_controller>
+		<dynamics damping="10000" friction="100"></dynamics>
+	</joint>
+	<joint name="elbow_joint" type="revolute">
+		<parent link="upper_arm_link"></parent>
+		<child link="forearm_link"></child>
+		<origin rpy="0 0 0" xyz="-0.425 0 0"></origin>
+		<axis xyz="0 0 1"></axis>
+		<limit effort="100000.0" lower="-3.141592653589793" upper="3.141592653589793" velocity="3.141592653589793"></limit>
+		<!--limit effort="100000.0" velocity="1.0"></limit-->
+		<safety_controller k_position="20" k_velocity="0.0" soft_lower_limit="-2.991592653589793" soft_upper_limit="2.991592653589793"></safety_controller>
+		<dynamics damping="10000" friction="100"></dynamics>
+	</joint>
+	<joint name="wrist_1_joint" type="revolute">
+		<parent link="forearm_link"></parent>
+		<child link="wrist_1_link"></child>
+		<origin rpy="0 0 0" xyz="-0.39225 0 0.10915"></origin>
+		<axis xyz="0 0 1"></axis>
+		<limit effort="100000.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793"></limit>
+		<!--limit effort="100000.0" velocity="1.0"></limit-->
+		<safety_controller k_position="20" k_velocity="0.0" soft_lower_limit="-6.133185307179586" soft_upper_limit="6.133185307179586"></safety_controller>
+		<dynamics damping="10000" friction="100"></dynamics>
+	</joint>
+	<joint name="wrist_2_joint" type="revolute">
+		<parent link="wrist_1_link"></parent>
+		<child link="wrist_2_link"></child>
+		<origin rpy="1.570796327 0 0" xyz="0 -0.09465 -1.941303950897609e-11"></origin>
+		<axis xyz="0 0 1"></axis>
+		<limit effort="100000.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793"></limit>
+		<!--limit effort="100000.0" velocity="1.0"></limit-->
+		<safety_controller k_position="20" k_velocity="0.0" soft_lower_limit="-6.133185307179586" soft_upper_limit="6.133185307179586"></safety_controller>
+		<dynamics damping="10000" friction="100"></dynamics>
+	</joint>
+	<joint name="wrist_3_joint" type="revolute">
+		<parent link="wrist_2_link"></parent>
+		<child link="wrist_3_link"></child>
+		<origin rpy="1.570796326589793 3.141592653589793 3.141592653589793" xyz="0 0.0823 -1.688001216681175e-11"></origin>
+		<axis xyz="0 0 1"></axis>
+		<limit effort="100000.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793"></limit>
+		<!--limit effort="100000.0" velocity="1.0"></limit-->
+		<safety_controller k_position="20" k_velocity="0.0" soft_lower_limit="-6.133185307179586" soft_upper_limit="6.133185307179586"></safety_controller>
+		<dynamics damping="10000" friction="100"></dynamics>
+	</joint>
+	<joint name="wrist_3_link-ft_frame" type="fixed">
+		<parent link="wrist_3_link"></parent>
+		<child link="ft_frame"></child>
+		<origin rpy="3.141592653589793 0 0" xyz="0 0 0"></origin>
+	</joint>
+	<joint name="base_link-base_fixed_joint" type="fixed">
+		<origin rpy="0 0 3.141592653589793" xyz="0 0 0"></origin>
+		<parent link="base_link"></parent>
+		<child link="base"></child>
+	</joint>
+	<joint name="wrist_3-flange" type="fixed">
+		<parent link="wrist_3_link"></parent>
+		<child link="flange"></child>
+		<origin rpy="0 -1.5707963267948966 -1.5707963267948966" xyz="0 0 0"></origin>
+	</joint>
+	<joint name="flange-tool0" type="fixed">
+		<origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0 0 0"></origin>
+		<parent link="flange"></parent>
+		<child link="tool0"></child>
+	</joint>
+
+	<!-- Begin Simple Transmission -->
+
+	<transmission name="shoulder_pan_joint_transmission">
+		<type>transmission_interface/SimpleTransmission</type>
+		<joint name="shoulder_pan_joint">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+		</joint>
+		<actuator name="shoulder_pan_joint_motor">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+			<mechanicalReduction>1.0</mechanicalReduction>
+		</actuator>
+	</transmission>
+
+	<transmission name="shoulder_lift_joint_transmission">
+		<type>transmission_interface/SimpleTransmission</type>
+		<joint name="shoulder_lift_joint">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+		</joint>
+		<actuator name="shoulder_lift_joint_motor">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+			<mechanicalReduction>1.0</mechanicalReduction>
+		</actuator>
+	</transmission>
+
+	<transmission name="elbow_joint_transmission">
+		<type>transmission_interface/SimpleTransmission</type>
+		<joint name="elbow_joint">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+		</joint>
+		<actuator name="elbow_joint_motor">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+			<mechanicalReduction>1.0</mechanicalReduction>
+		</actuator>
+	</transmission>
+
+	<transmission name="wrist_1_joint_transmission">
+		<type>transmission_interface/SimpleTransmission</type>
+		<joint name="wrist_1_joint">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+		</joint>
+		<actuator name="wrist_1_joint_motor">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+			<mechanicalReduction>1.0</mechanicalReduction>
+		</actuator>
+	</transmission>
+
+	<transmission name="wrist_2_joint_transmission">
+		<type>transmission_interface/SimpleTransmission</type>
+		<joint name="wrist_2_joint">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+		</joint>
+		<actuator name="wrist_2_joint_motor">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+			<mechanicalReduction>1.0</mechanicalReduction>
+		</actuator>
+	</transmission>
+
+	<transmission name="wrist_3_joint_transmission">
+		<type>transmission_interface/SimpleTransmission</type>
+		<joint name="wrist_3_joint">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+		</joint>
+		<actuator name="wrist_3_joint_motor">
+			<hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+			<mechanicalReduction>1.0</mechanicalReduction>
+		</actuator>
+	</transmission>
+
+	<!-- End Simple Transmission -->
+
+	<ros2_control name="ur" type="system">
+		<hardware>
+			<plugin>gazebo_ros2_control/GazeboSystem</plugin>
+		</hardware>
+		<joint name="shoulder_pan_joint">
+			<!-- <command_interface name="position"></command_interface> -->
+			<command_interface name="velocity"></command_interface>
+			<state_interface name="position">
+				<param name="initial_value">0.0</param>
+			</state_interface>
+			<state_interface name="velocity"></state_interface>
+			<state_interface name="effort"></state_interface>
+		</joint>
+		<joint name="shoulder_lift_joint">
+			<!-- <command_interface name="position"></command_interface> -->
+			<command_interface name="velocity"></command_interface>
+			<state_interface name="position">
+				<param name="initial_value">-1.57</param>
+			</state_interface>
+			<state_interface name="velocity"></state_interface>
+			<state_interface name="effort"></state_interface>
+		</joint>
+		<joint name="elbow_joint">
+			<!-- <command_interface name="position"></command_interface> -->
+			<command_interface name="velocity"></command_interface>
+			<state_interface name="position">
+				<param name="initial_value">0.0</param>
+			</state_interface>
+			<state_interface name="velocity"></state_interface>
+			<state_interface name="effort"></state_interface>
+		</joint>
+		<joint name="wrist_1_joint">
+			<!-- <command_interface name="position"></command_interface> -->
+			<command_interface name="velocity"></command_interface>
+			<state_interface name="position">
+				<param name="initial_value">-1.57</param>
+			</state_interface>
+			<state_interface name="velocity"></state_interface>
+			<state_interface name="effort"></state_interface>
+		</joint>
+		<joint name="wrist_2_joint">
+			<!-- <command_interface name="position"></command_interface> -->
+			<command_interface name="velocity"></command_interface>
+			<state_interface name="position">
+				<param name="initial_value">0.0</param>
+			</state_interface>
+			<state_interface name="velocity"></state_interface>
+			<state_interface name="effort"></state_interface>
+		</joint>
+		<joint name="wrist_3_joint">
+			<!-- <command_interface name="position"></command_interface> -->
+			<command_interface name="velocity"></command_interface>
+			<state_interface name="position">
+				<param name="initial_value">0.0</param>
+			</state_interface>
+			<state_interface name="velocity"></state_interface>
+			<state_interface name="effort"></state_interface>
+		</joint>
+	</ros2_control>
+	<gazebo reference="laser_frame">
+		<material>Gazebo/Red</material>
+		<sensor name="laser" type="ray">
+			<pose>0 0 0 0 0 0</pose>
+			<visualize>false</visualize>
+			<!-- <visualize>true</visualize> -->
+			<update_rate>10</update_rate>
+			<ray>
+				<scan>
+					<horizontal>
+						<samples>60</samples>
+						<min_angle>-3.14</min_angle>
+						<max_angle>3.14</max_angle>
+					</horizontal>
+					<vertical>
+						<samples>60</samples>
+						<min_angle>-3.14</min_angle>
+						<max_angle>3.14</max_angle>
+					</vertical>
+				</scan>
+				<range>
+					<min>0.3</min>
+					<max>2.5</max>
+				</range>
+			</ray>
+			<plugin filename="libgazebo_ros_ray_sensor.so" name="laser_controller">
+				<ros>
+					<argument>~/out:=lidar/points</argument>
+				</ros>
+				<output_type>sensor_msgs/PointCloud2</output_type>
+				<frame_name>laser_frame</frame_name>
+			</plugin>
+		</sensor>
+	</gazebo>
+	<gazebo reference="world"></gazebo>
+	<gazebo>
+		<plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+			<parameters>/home/earth/sughee_work/ur_sim_ws/install/ur5_lidar_sim/share/ur5_lidar_sim/config/ur5_controllers.yaml</parameters>
+		</plugin>
+	</gazebo>
+</robot>
